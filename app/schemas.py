@@ -1,4 +1,5 @@
 from pydantic import BaseModel, EmailStr
+from typing import List
 
 # Schema para criação de um novo usuário (dados que entram)
 class UsuarioCreate(BaseModel):
@@ -15,3 +16,10 @@ class UsuarioResponse(BaseModel):
 
     class Config:
         from_attributes = True
+        
+# Novo schema para retornar o resumo da automação em lote
+class RelatorioImportacao(BaseModel):
+    total_recebido: int
+    inseridos_com_sucesso: int
+    ignorados_duplicados: int
+    detalhes_ignorados: List[str]
